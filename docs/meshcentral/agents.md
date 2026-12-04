@@ -56,6 +56,10 @@ For macOS 10.x including Catalina, Mojave, High Sierra, Sierra, El Capitan, Yose
 
 ## Mobile Device (Android)
 
+## Mobile Device (iOS and iPadOS)
+
+Install Mesh Agent from the App Store and pair it with a MeshCentral invitation or QR code. See [Mesh Agent for iOS](ios-agent.md) for pairing, managed deployment, troubleshooting, and release notes.
+
 ## MeshCentral Assistant
 
 See [Assistant](assistant.md)
