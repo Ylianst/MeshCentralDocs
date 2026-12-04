@@ -72,11 +72,24 @@ Version 1.0.2 added push-based login approval. Allow notifications on your
 device. When a MeshCentral login prompt arrives, check the username and approve
 only requests you initiated. Deny unexpected requests.
 
-The 1.0.2 [App Store release notes][release-history] document a server-side
-`firebaserelay` configuration example and link to a [setup video][relay-video].
-Check that the relay is appropriate for your deployment and approved by your
-organisation before adding it to your existing server configuration. This is
-a MeshCentral server setting, not an MDM app configuration.
+### Configure the Firebase push relay
+
+Merge this top-level `firebaserelay` block into your MeshCentral server's
+`config.json`. Keep your existing settings; do not replace the entire file.
+
+```json
+{
+  "firebaserelay": {
+    "url": "https://alt.meshcentral.co.uk/firebaserelay.aspx"
+  }
+}
+```
+
+This relay URL is the example from the 1.0.2 [App Store release notes][release-history].
+Use a relay approved for your deployment. Restart MeshCentral after saving the
+configuration and test that the device receives a login approval notification.
+See the [setup video][relay-video] for a walkthrough. This relay is configured
+on the server, not in the app's MDM configuration.
 
 ## Deploy with MDM
 
@@ -143,11 +156,36 @@ collecting diagnostics.
 | Screen sharing fails | Whether the request was approved, whether the iOS broadcast is active, and any error code. |
 | File operations fail | The app version, whether your MeshCentral client supports the operation, and whether the session is still connected. |
 
-If the issue persists, use the [MeshCentral issue tracker][issues]. Include the
-Mesh Agent version, iOS or iPadOS version, device model, MeshCentral server
-version, reproduction steps, expected and observed behaviour, and any numbered
-error code shown. Redact pairing links, tokens, credentials, and sensitive server
-or device details from public reports.
+### Error codes
+
+Use this reference to look up a code displayed by the app or its screen-sharing
+extension.
+
+| App message | Meaning |
+| --- | --- |
+| Error Code 1 | No pending screen-sharing request was available when the broadcast started. |
+| Error Code 2 | iOS could not start screen capture. |
+| Error Code 3 | The session tunnel failed or closed before setup completed. |
+| Error Code 4 | An established session tunnel disconnected unexpectedly. |
+| Error Code 5 | The TLS connection failed, for example because of a certificate trust or compatibility issue. |
+| Error Code 6 | The MeshCentral authentication handshake failed. |
+| Error Code 7 | The agent did not finish connecting or authenticating before its timeout. |
+| Error Code 8 | Screen sharing or file sessions are disabled in the app settings. |
+| Error Code 9 | The agent connection failed or closed, or the configured server address was invalid. |
+| Error Code 10 | iOS screen capture was unavailable or busy. |
+| Error Code 11 | iOS screen capture permission was denied. |
+
+### Reporting an issue
+
+Use the [MeshCentral issue tracker][issues]. Include the exact error code, your
+Mesh Agent and iOS or iPadOS versions, and what you were doing when the error
+appeared. If known, include the MeshCentral server version. The device model,
+steps to reproduce, and expected and observed behaviour can also help.
+
+You can attach the app's [encrypted support log export](#export-support-logs)
+to a public GitHub issue. Remove pairing links and tokens from any log excerpts
+you paste, and redact credentials and other sensitive details from issue text,
+screenshots, or unencrypted attachments.
 
 ### Export support logs
 
@@ -158,8 +196,8 @@ file transfer diagnostics.
 2. In 1.0.6 and later, tap **App Version** five times. In 1.0.5, tap **Device Name** five times.
 3. Select the support log export option, then save or share the encrypted file.
 
-Send the export privately to your support contact. Do not attach it to a public
-GitHub issue.
+You can attach the encrypted file to a public GitHub issue as exported.
+Do not post decrypted logs.
 
 ## Release history
 
