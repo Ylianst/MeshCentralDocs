@@ -74,6 +74,11 @@ only requests you initiated. Deny unexpected requests.
 
 ### Configure the Firebase push relay
 
+Check your server’s existing `firebase` settings before adding a relay.
+MeshCentral uses a configured Firebase service account in preference to
+`firebaserelay`. Legacy `senderid` and `serverkey` settings disable Firebase
+push notifications and prevent the relay from loading.
+
 Merge this top-level `firebaserelay` block into your MeshCentral server's
 `config.json`. Keep your existing settings; do not replace the entire file.
 
@@ -85,9 +90,8 @@ Merge this top-level `firebaserelay` block into your MeshCentral server's
 }
 ```
 
-This relay URL is the example from the 1.0.2 [App Store release notes][release-history].
-Use a relay approved for your deployment. Restart MeshCentral after saving the
-configuration and test that the device receives a login approval notification.
+This relay URL is from the 1.0.2 [App Store release notes][release-history].
+Restart MeshCentral after saving the configuration and test that the device receives a login approval notification.
 See the [setup video][relay-video] for a walkthrough. This relay is configured
 on the server, not in the app's MDM configuration.
 
