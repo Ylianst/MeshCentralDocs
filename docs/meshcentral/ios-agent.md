@@ -252,32 +252,35 @@ Do not post decrypted logs.
 
 ## Release history
 
-Versions 1.0.0 through 1.0.5 are summarised from the
+Versions 1.0.0 through 1.0.6 are summarised from the
 [App Store version history][release-history].
 
 ### 1.0.7
 
-- Open the native iOS broadcast picker directly from **Start Screen Sharing**.
-- Swipe through a three-step guide from **How to share your screen** on a
-  pending desktop request.
-- Use `ShowScreenSharingGuideOnLaunch` to show a full-screen guide on managed
-  devices before a request arrives.
+- Completely redesigned the app with a new home screen, clearer connection
+  status, and updated settings.
+- Added a step-by-step guide for starting a screen share. **Start Screen
+  Sharing** opens the native iOS broadcast picker.
+- Expanded managed app configuration (MDM) with
+  `ShowScreenSharingGuideOnLaunch` so organisations can show the guide at launch.
+- Added in-app update checks.
+- Improved support logs and added a local network permission check to help
+  troubleshoot connection issues.
 - Clear pending screen-share requests when an updated MeshCentral server
   reports cancellation or expiry.
 
-### 1.0.6
+### 1.0.6 (12 December 2026)
 
 - Choose a device name on first launch and edit it in **Settings** if unmanaged.
 - View the exact iPhone or iPad model, battery status, memory, and storage in
   **Settings**. The app shares this device information with MeshCentral when it connects.
-- See when the app is reconnecting after a dropped connection.
-- Export encrypted support logs with more connection details. The five-tap
-  gesture moved to **App Version**.
+- See when Mesh Agent is reconnecting after a dropped connection.
+- Share encrypted support logs with more detail about connection issues.
 - Use MDM to configure and lock the server connection, device name, and session settings.
-- Fixed display of accented letters, curly apostrophes, and emoji in device
-  names shown by MeshCentral.
-- Open an HTTPS invitation directly in the app when the server includes
-  [iPhone and iPad invitations][ios-invitations].
+- Fixed how MeshCentral displays accents, curly apostrophes, and emoji in device names.
+
+See [Install and pair](#install-and-pair) for HTTPS invitation support and
+[Export support logs](#export-support-logs) for the five-tap shortcut.
 
 ### 1.0.5 (30 November 2026)
 
@@ -323,8 +326,6 @@ Versions 1.0.0 through 1.0.5 are summarised from the
 - Initial App Store release. Apple lists no separate patch notes for this version.
 
 [app-store]: https://apps.apple.com/gb/app/mesh-agent/id6757406184
-[release-history]: https://apps.apple.com/fr/app/mesh-agent/id6757406184?platform=mac
+[release-history]: https://apps.apple.com/gb/app/mesh-agent/id6757406184
 [relay-video]: https://youtu.be/luLZKcma9l0
-[mobile-option]: https://github.com/Ylianst/MeshCentral/issues/7593
 [issues]: https://github.com/Ylianst/MeshCentral/issues
-[ios-invitations]: https://github.com/Ylianst/MeshCentral/pull/8433
