@@ -28,6 +28,7 @@ nav:
     - 'SSL/TLS': 'meshcentral/SSLnletsencrypt.md'
     - 'Agent Information': 'meshcentral/agents.md'
     - 'Agent Downloads': 'meshcentral/agent-downloads.md'
+    - 'Mesh Agent for iOS': 'meshcentral/ios-agent.md'
     - 'Agent Release Format': 'meshcentral/agent-releases.md'
     - 'Assistant': 'meshcentral/assistant.md'
     - 'Code Signing': 'meshcentral/codesigning.md'
